@@ -52,6 +52,13 @@ reads/writes can go out of bounds and cause undefined behavior.
 In short: the danger is not in the method names themselves, but in providing an
 incorrect implementation of the safe size-reporting methods that the traits rely on.
 
+## Contributing
+
+Bug fixes and small changes can go straight to a pull request.
+For anything larger, open an issue first and wait for a reply from the maintainer before writing the code.
+A larger pull request without that discussion is closed.
+See the [contribution guidelines](CONTRIBUTING.md).
+
 ## Development
 
 Before opening a PR, run the same checks as CI.
