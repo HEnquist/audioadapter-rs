@@ -63,6 +63,23 @@ pub fn bench_with_iter_trait(c: &mut Criterion) {
     });
 }
 
+#[inline(never)]
+fn iter_with_outlined_function(samples: impl Iterator<Item = i32>) -> i32 {
+    samples.sum()
+}
+
+pub fn bench_iter_with_outlined_function(c: &mut Criterion) {
+    let data = vec![vec![1_i32; 10000], vec![2_i32; 10000]];
+    let buffer = direct::SequentialSliceOfVecs::new(&data, 2, 10000).unwrap();
+    c.bench_function("iterators_outlined", |b| {
+        b.iter(|| {
+            black_box(iter_with_outlined_function(black_box(
+                buffer.iter_channel(0).unwrap(),
+            )))
+        })
+    });
+}
+
 // use the iterators with format conversion
 fn iter_with_i32le_float_conversion(
     buf: &number_to_float::SequentialNumbers<&[I32_LE], f32>,
@@ -126,6 +143,7 @@ criterion_group!(
     bench_with_unchecked_loop,
     bench_with_safe_loop,
     bench_with_iter_trait,
+    bench_iter_with_outlined_function,
     bench_slice_iter,
     bench_with_i32le_float_conversion,
     bench_with_i24le_float_conversion
